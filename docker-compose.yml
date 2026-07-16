@@ -1,0 +1,14 @@
+services:
+  ghostfield:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      GHOSTFIELD_SOURCE: synthetic
+      GHOSTFIELD_HOST: 0.0.0.0
+    volumes:
+      - ghostfield-data:/data
+    restart: unless-stopped
+
+volumes:
+  ghostfield-data:

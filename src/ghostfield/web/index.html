@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#081019" />
+  <title>Ghostfield · Persistent Spatial Memory</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>GHOSTFIELD</h1>
+        <p>persistent spatial memory</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="connectionBadge" class="badge badge-warn">CONNECTING</span>
+      <button id="engineButton" class="button secondary">STOP FIELD</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <article class="panel field-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">LIVE FIELD</span>
+            <h2 id="sourceName">Awaiting source</h2>
+          </div>
+          <div class="live-indicator"><i></i> LOCAL</div>
+        </div>
+        <div class="field-frame">
+          <img id="fieldStream" src="/api/stream.mjpg" alt="Ghostfield live annotated camera stream" />
+          <div class="scanline"></div>
+          <div class="corner top-left"></div><div class="corner top-right"></div>
+          <div class="corner bottom-left"></div><div class="corner bottom-right"></div>
+        </div>
+        <div class="field-footer">
+          <span id="detectorName">detector —</span>
+          <span>ghost trails · zones · confidence</span>
+        </div>
+      </article>
+
+      <aside class="right-stack">
+        <article class="panel stats-panel">
+          <div class="panel-head compact"><span class="eyebrow">FIELD STATE</span><span id="runtimeState">BOOTING</span></div>
+          <div class="stat-grid">
+            <div><strong id="activeCount">0</strong><span>active</span></div>
+            <div><strong id="entityCount">0</strong><span>known</span></div>
+            <div><strong id="eventCount">0</strong><span>transitions</span></div>
+            <div><strong id="frameCount">0</strong><span>frames</span></div>
+          </div>
+        </article>
+
+        <article class="panel query-panel">
+          <div class="panel-head compact"><span class="eyebrow">ASK THE FIELD</span><span>EVIDENCE-FIRST</span></div>
+          <form id="queryForm">
+            <textarea id="queryInput" rows="3" placeholder="What happened? Where is the blue-drive? What is missing?"></textarea>
+            <button class="button primary" type="submit">QUERY MEMORY</button>
+          </form>
+          <div id="queryAnswer" class="answer muted">The response will cite retained transitions, not invent scene state.</div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel timeline-panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">TRANSITION LEDGER</span><h2>What changed</h2></div>
+          <button id="refreshEvents" class="text-button">REFRESH</button>
+        </div>
+        <div id="timeline" class="timeline"><div class="empty">No transitions loaded.</div></div>
+      </article>
+
+      <article class="panel entities-panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">ENTITY MEMORY</span><h2>What persists</h2></div>
+          <span class="small-note">click for history</span>
+        </div>
+        <div id="entities" class="entities"><div class="empty">No entities loaded.</div></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="entityDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <footer>
+    <span>Ghostfield v0.1.0</span>
+    <span>Pixels are temporary. Transitions persist.</span>
+    <a href="/docs" target="_blank" rel="noreferrer">API</a>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

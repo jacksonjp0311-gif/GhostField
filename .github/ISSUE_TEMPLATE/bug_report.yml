@@ -1,0 +1,29 @@
+name: Bug report
+description: Report reproducible Ghostfield behavior
+body:
+  - type: textarea
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Ghostfield version or commit
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: OS and Python version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private camera frames, credentials, and deployment addresses.
+          required: true
